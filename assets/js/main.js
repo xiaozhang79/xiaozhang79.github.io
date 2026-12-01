@@ -2,10 +2,6 @@
   const navigation = document.querySelector('.greedy-nav');
   const navigationToggle = document.querySelector('.nav-toggle');
   const navigationLinks = document.querySelector('.visible-links');
-  const lightbox = document.querySelector('#image-lightbox');
-  const lightboxImage = lightbox?.querySelector('img');
-  const lightboxClose = lightbox?.querySelector('[data-lightbox-close]');
-  let previouslyFocusedElement;
 
   function setNavigationOpen(isOpen) {
     navigation?.classList.toggle('nav-open', isOpen);
@@ -37,31 +33,4 @@
     });
   });
 
-  function closeLightbox() {
-    if (!lightbox || lightbox.hidden) return;
-    lightbox.hidden = true;
-    document.body.classList.remove('lightbox-open');
-    previouslyFocusedElement?.focus();
-  }
-
-  document.querySelectorAll('[data-lightbox-image]').forEach(link => {
-    link.addEventListener('click', event => {
-      if (!lightbox || !lightboxImage) return;
-      event.preventDefault();
-      previouslyFocusedElement = link;
-      lightboxImage.src = link.href;
-      lightboxImage.alt = link.querySelector('img')?.alt || 'Expanded image';
-      lightbox.hidden = false;
-      document.body.classList.add('lightbox-open');
-      lightboxClose?.focus();
-    });
-  });
-
-  lightboxClose?.addEventListener('click', closeLightbox);
-  lightbox?.addEventListener('click', event => {
-    if (event.target === lightbox) closeLightbox();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeLightbox();
-  });
 })();

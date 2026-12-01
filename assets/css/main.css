@@ -19,10 +19,6 @@ body {
   min-height:100%;
 }
 
-body.lightbox-open {
-  overflow:hidden;
-}
-
 ::selection {
   color:#fff;
   background:#000;
@@ -517,6 +513,14 @@ h1::before,
   line-height:1.45;
 }
 
+.author-highlight {
+  padding:0 .15em;
+  border-radius:.15em;
+  color:#111827;
+  background:#fff2bd;
+  white-space:nowrap;
+}
+
 .paper-links {
   margin:.8em 0 0;
   font-size:.9em;
@@ -597,41 +601,6 @@ h1::before,
 
 .site-footer a {
   color:inherit;
-}
-
-.image-lightbox {
-  position:fixed;
-  inset:0;
-  z-index:100;
-  display:grid;
-  place-items:center;
-  padding:2rem;
-  background:rgba(0, 0, 0, .8);
-}
-
-.image-lightbox[hidden] {
-  display:none;
-}
-
-.image-lightbox img {
-  max-width:min(90vw, 900px);
-  max-height:85vh;
-  box-shadow:0 4px 24px rgba(0, 0, 0, .5);
-}
-
-.image-lightbox__close {
-  position:absolute;
-  top:1rem;
-  right:1rem;
-  width:2.5rem;
-  height:2.5rem;
-  border:0;
-  border-radius:50%;
-  color:#fff;
-  background:rgba(0, 0, 0, .55);
-  font-size:2rem;
-  line-height:1;
-  cursor:pointer;
 }
 
 @media (min-width:48em) {
